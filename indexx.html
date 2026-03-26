@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>La Provence du Soir — Journal local de Marseille</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Source+Sans+3:wght@300;400;600;700&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --rouge:   #8b1a1a;
+  --rouge-cl:#f5e8e8;
+  --or:      #c09040;
+  --encre:   #1a1610;
+  --encre-m: #3a342a;
+  --encre-cl:#7a6f62;
+  --papier:  #f7f3ec;
+  --creme:   #ede8df;
+  --blanc:   #fdfaf5;
+  --bordure: #ccc4b4;
+  --gris:    #e8e2d8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--papier);color:var(--encre);font-family:'Lora',serif;font-size:15px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.une-main-img img,.card-img img,.art-img img{background:#000;object-position:center;transform:scale(1.06)}
+
+/* ── TOP BAND ── */
+.top-band{background:var(--encre);color:rgba(255,255,255,.6);font-family:'Courier Prime',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.top-links{display:flex;gap:1.5rem}
+.top-links span{cursor:pointer;transition:color .15s}
+.top-links span:hover{color:white}
+
+/* ── MASTHEAD ── */
+.masthead{background:var(--blanc);border-bottom:3px double var(--encre);padding:1rem 1.5rem 0}
+.masthead-inner{max-width:1200px;margin:0 auto}
+.masthead-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--bordure);margin-bottom:.6rem}
+.masthead-info{font-family:'Courier Prime',monospace;font-size:.62rem;color:var(--encre-cl);line-height:1.8;letter-spacing:.04em}
+.masthead-info strong{color:var(--rouge);font-size:.65rem}
+
+.logo-wrap{text-align:center}
+.logo-main{font-family:'Playfair Display',serif;font-weight:900;font-size:3rem;letter-spacing:-.02em;color:var(--encre);line-height:1;cursor:pointer}
+.logo-main em{color:var(--rouge);font-style:italic}
+.logo-sub{font-family:'Courier Prime',monospace;font-size:.55rem;letter-spacing:.4em;color:var(--encre-cl);text-transform:uppercase;margin-top:.3rem}
+
+.search-area{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
+.search-form{display:flex;border:2px solid var(--encre);background:var(--blanc);overflow:hidden}
+.search-form input{border:none;background:none;padding:.5rem .8rem;font-family:'Lora',serif;font-size:.85rem;color:var(--encre);width:260px;outline:none}
+.search-form input::placeholder{color:var(--encre-cl);font-style:italic}
+.search-form button{background:var(--rouge);border:none;color:white;padding:.5rem 1rem;cursor:pointer;font-family:'Courier Prime',monospace;font-size:.7rem;letter-spacing:.08em;transition:background .2s;white-space:nowrap}
+.search-form button:hover{background:#6b1010}
+.search-hint{font-family:'Courier Prime',monospace;font-size:.55rem;color:var(--encre-cl);letter-spacing:.05em;font-style:italic}
+
+/* ── NAV ── */
+.main-nav{background:var(--encre);position:sticky;top:0;z-index:200}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;border-left:1px solid rgba(255,255,255,.1)}
+.nav-btn{font-family:'Playfair Display',serif;font-size:.85rem;font-style:italic;color:rgba(255,255,255,.65);padding:.55rem 1.1rem;border:none;border-right:1px solid rgba(255,255,255,.1);background:none;cursor:pointer;transition:all .2s;white-space:nowrap;letter-spacing:.02em}
+.nav-btn:hover,.nav-btn.active{color:white;background:rgba(255,255,255,.08)}
+.nav-btn.active{color:var(--or)}
+
+/* ── FLASH TICKER ── */
+.flash{background:var(--rouge);color:white;display:flex;align-items:center;overflow:hidden;font-size:.75rem;border-bottom:2px solid #6b1010}
+.flash-label{background:var(--encre);padding:.35rem .9rem;font-family:'Courier Prime',monospace;font-size:.6rem;letter-spacing:.18em;white-space:nowrap;flex-shrink:0}
+.flash-track{overflow:hidden;flex:1}
+.flash-text{white-space:nowrap;padding:.35rem 1rem;animation:ticker 55s linear infinite;display:inline-block}
+@keyframes ticker{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+
+/* ── SEARCH PANEL ── */
+#search-panel{display:none;background:var(--blanc);border:2px solid var(--encre);margin:1rem auto;max-width:1200px;padding:1.2rem 1.5rem}
+#search-panel.open{display:block}
+.sp-head{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--encre);display:flex;justify-content:space-between;align-items:center}
+.sp-close{background:none;border:1px solid var(--bordure);padding:.2rem .6rem;cursor:pointer;font-family:'Courier Prime',monospace;font-size:.7rem;color:var(--encre-cl);transition:all .15s}
+.sp-close:hover{background:var(--encre);color:white}
+.sp-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.sp-item{border:1px solid var(--bordure);padding:1rem;cursor:pointer;transition:all .2s;background:var(--papier)}
+.sp-item:hover{border-color:var(--rouge);box-shadow:0 2px 8px rgba(139,26,26,.1)}
+.sp-cat{font-family:'Courier Prime',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rouge);margin-bottom:.3rem}
+.sp-date{font-family:'Courier Prime',monospace;font-size:.6rem;color:var(--encre-cl);margin-bottom:.4rem}
+.sp-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;line-height:1.25;color:var(--encre)}
+.sp-excerpt{font-size:.77rem;color:var(--encre-m);margin-top:.4rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sp-none{font-style:italic;color:var(--encre-cl);font-size:.9rem;padding:.5rem}
+.sp-count{font-family:'Courier Prime',monospace;font-size:.65rem;color:var(--encre-cl);letter-spacing:.08em}
+
+/* ── LAYOUT ── */
+.site-body{max-width:1200px;margin:0 auto;padding:1.5rem;display:grid;grid-template-columns:1fr 280px;gap:2rem;align-items:start}
+
+/* ── SECTION LABEL ── */
+.section-label{font-family:'Courier Prime',monospace;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--encre-cl);margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem}
+.section-label::after{content:'';flex:1;height:1px;background:var(--bordure)}
+
+/* ── À LA UNE ── */
+.une-grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:1px;background:var(--bordure);margin-bottom:1.5rem}
+.une-main{grid-row:1/3;background:var(--blanc);overflow:hidden}
+.une-main-img{aspect-ratio:3/2;background:#000;position:relative;overflow:hidden}
+.une-main-img img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06)}
+.une-main-body{padding:1.2rem}
+.une-side{background:var(--blanc);padding:1rem;cursor:pointer;transition:background .2s}
+.une-side:hover{background:var(--papier)}
+
+/* ── CARD ── */
+.card{background:var(--blanc);border:1px solid var(--bordure);cursor:pointer;transition:all .2s;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:var(--rouge);box-shadow:0 3px 12px rgba(139,26,26,.1)}
+.card-img{aspect-ratio:16/9;background:#000;overflow:hidden;flex-shrink:0;position:relative}
+.card-img img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06)}
+/* placeholder image style */
+.card-img-placeholder{aspect-ratio:16/9;background:linear-gradient(135deg,var(--creme) 0%,var(--gris) 100%);overflow:hidden;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem}
+.card-img-placeholder .ph-ico{font-size:2rem;opacity:.35}
+.card-img-placeholder .ph-txt{font-family:'Courier Prime',monospace;font-size:.55rem;color:var(--encre-cl);letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.card-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;flex:1}
+.card-cat{font-family:'Courier Prime',monospace;font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rouge);margin-bottom:.3rem}
+.card-date{font-family:'Courier Prime',monospace;font-size:.6rem;color:var(--encre-cl);margin-bottom:.4rem}
+.card h3{font-family:'Playfair Display',serif;font-weight:700;font-size:.95rem;line-height:1.3;color:var(--encre);margin-bottom:.5rem}
+.card p{font-size:.8rem;color:var(--encre-m);line-height:1.5;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.btn-lire{display:inline-block;margin-top:.75rem;font-family:'Courier Prime',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rouge);border:1px solid var(--rouge);padding:.25rem .7rem;transition:all .2s;width:fit-content}
+.btn-lire:hover,.card:hover .btn-lire{background:var(--rouge);color:white}
+
+/* GRIDS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.section-sep{height:1px;background:var(--bordure);margin:1.5rem 0}
+
+/* ── SIDEBAR ── */
+.sidebar{display:flex;flex-direction:column;gap:1.2rem}
+.sb-box{background:var(--blanc);border:1px solid var(--bordure)}
+.sb-title{background:var(--encre);color:white;font-family:'Playfair Display',serif;font-style:italic;font-size:.85rem;padding:.5rem .9rem;letter-spacing:.03em}
+.sb-body{padding:.8rem}
+
+.trend-row{display:flex;gap:.6rem;padding:.5rem 0;border-bottom:1px solid var(--gris);cursor:pointer}
+.trend-row:last-child{border:none}
+.trend-row:hover .trend-title{color:var(--rouge)}
+.trend-n{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;color:var(--creme);line-height:1;min-width:22px;flex-shrink:0}
+.trend-title{font-size:.77rem;line-height:1.3;color:var(--encre);font-family:'Lora',serif;transition:color .15s}
+.trend-meta{font-family:'Courier Prime',monospace;font-size:.56rem;color:var(--encre-cl);letter-spacing:.06em;margin-top:.15rem}
+
+.agenda-row{display:flex;gap:.7rem;padding:.5rem 0;border-bottom:1px solid var(--gris);align-items:flex-start}
+.agenda-row:last-child{border:none}
+.agenda-day{background:var(--rouge);color:white;text-align:center;min-width:36px;padding:.2rem .25rem;flex-shrink:0}
+.agenda-day .j{font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;line-height:1}
+.agenda-day .m{font-family:'Courier Prime',monospace;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase}
+.agenda-txt{font-size:.75rem;color:var(--encre);line-height:1.3;padding-top:.1rem}
+
+.meteo-row{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0}
+.meteo-temp{font-family:'Playfair Display',serif;font-weight:900;font-size:2.5rem;color:var(--or);line-height:1}
+.meteo-info{font-size:.72rem;color:var(--encre-cl);line-height:1.6}
+.meteo-ico{font-size:2.5rem}
+
+/* ── ARTICLE PAGE ── */
+#article-page{display:none;max-width:1200px;margin:0 auto;padding:1.5rem}
+#article-page.open{display:block}
+.art-back{font-family:'Courier Prime',monospace;font-size:.68rem;letter-spacing:.1em;color:var(--rouge);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1.2rem;padding:.25rem 0;border-bottom:1px solid var(--rouge);transition:gap .2s}
+.art-back:hover{gap:.7rem}
+.art-wrap{display:grid;grid-template-columns:1fr 260px;gap:2rem;align-items:start}
+.art-main{background:var(--blanc);border:1px solid var(--bordure);padding:2rem}
+.art-cat{font-family:'Courier Prime',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rouge);margin-bottom:.5rem}
+.art-title{font-family:'Playfair Display',serif;font-weight:900;font-size:2rem;line-height:1.15;color:var(--encre);margin-bottom:.8rem}
+.art-meta{font-family:'Courier Prime',monospace;font-size:.62rem;color:var(--encre-cl);letter-spacing:.06em;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:2px solid var(--encre);display:flex;gap:1.5rem;flex-wrap:wrap}
+.art-meta strong{color:var(--rouge)}
+.art-img{aspect-ratio:16/9;background:#000;margin-bottom:1.2rem;overflow:hidden;position:relative}
+.art-img img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06)}
+.art-img-placeholder{aspect-ratio:16/9;background:linear-gradient(135deg,var(--creme) 0%,var(--gris) 100%);margin-bottom:.3rem;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem}
+.art-img-placeholder .ph-ico{font-size:3rem;opacity:.3}
+.art-img-placeholder .ph-txt{font-family:'Courier Prime',monospace;font-size:.65rem;color:var(--encre-cl);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.art-img-cap{font-family:'Courier Prime',monospace;font-size:.58rem;color:var(--encre-cl);margin-bottom:1.2rem;font-style:italic}
+.art-body{font-size:.9rem;line-height:1.8;color:var(--encre-m)}
+.art-body p{margin-bottom:1rem}
+.art-body .chapeau{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--encre);margin-bottom:1.2rem;padding-left:1rem;border-left:3px solid var(--rouge);line-height:1.6}
+.art-body .encadre{background:var(--papier);border:1px solid var(--bordure);padding:1rem;margin:1.2rem 0;font-size:.82rem}
+.art-body .encadre strong{font-family:'Playfair Display',serif;display:block;margin-bottom:.4rem;color:var(--rouge)}
+.art-sep{border:none;border-top:1px solid var(--bordure);margin:1rem 0}
+.art-sidebar{display:flex;flex-direction:column;gap:1rem}
+
+/* ── FOOTER ── */
+footer{background:var(--encre);color:rgba(255,255,255,.5);margin-top:2rem;padding:2rem 1.5rem 1rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:1.5rem}
+.footer-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.6rem;color:white;margin-bottom:.5rem}
+.footer-logo em{color:var(--rouge);font-style:italic}
+.footer-desc{font-size:.75rem;line-height:1.6;max-width:220px}
+.footer-col-title{font-family:'Courier Prime',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:white;margin-bottom:.7rem;padding-bottom:.3rem;border-bottom:1px solid rgba(255,255,255,.15)}
+.footer-links{display:flex;flex-direction:column;gap:.35rem}
+.footer-links a{font-size:.75rem;cursor:pointer;transition:color .15s}
+.footer-links a:hover{color:var(--or)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1);font-family:'Courier Prime',monospace;font-size:.58rem;letter-spacing:.1em;color:rgba(255,255,255,.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* RESPONSIVE */
+@media(max-width:960px){.site-body,.art-wrap{grid-template-columns:1fr}.sidebar{display:none}.une-grid{grid-template-columns:1fr}.une-main{grid-row:auto}.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.masthead-top{grid-template-columns:1fr;text-align:center}.masthead-info:first-child{display:none}.search-area{align-items:center}}
+</style>
+</head>
+<body>
+<!-- TOP BAND -->
+<div class="top-band">
+<span>La Provence du Soir · Marseille &amp; Bouches-du-Rhône · Fondé en 1953</span>
+<div class="top-links">
+<span onclick="showHome()">Accueil</span>
+<span>Abonnement</span>
+<span onclick="showBlog()">Blog rédaction</span>
+<span>Contact</span>
+</div>
+</div>
+<!-- MASTHEAD -->
+<header class="masthead">
+<div class="masthead-inner">
+<div class="masthead-top">
+<div class="masthead-info">
+<div>Mercredi <strong>8 juin 2022</strong></div>
+<div>Édition Marseille-Provence</div>
+<div>N° 18 742 — Prix : 1,20 €</div>
+</div>
+<div class="logo-wrap" onclick="showHome()">
+<div class="logo-main">La Provence <em>du Soir</em></div>
+<div class="logo-sub">Journal indépendant de Marseille et Provence depuis 1953</div>
+</div>
+<div class="search-area">
+<div class="search-form">
+<input id="q" onkeydown="if(event.key==='Enter')doSearch()" placeholder="Rechercher…" type="text"/>
+<button onclick="doSearch()">🔎 CHERCHER</button>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- NAV -->
+<nav class="main-nav">
+<div class="nav-inner">
+<button class="nav-btn active" onclick="setNav('tous',this)">Toute l'actualité</button>
+<button class="nav-btn" onclick="setNav('faits',this)">Faits divers</button>
+<button class="nav-btn" onclick="setNav('sport',this)">Sports</button>
+<button class="nav-btn" onclick="setNav('politique',this)">Politique</button>
+<button class="nav-btn" onclick="setNav('societe',this)">Société</button>
+<button class="nav-btn" onclick="setNav('culture',this)">Culture &amp; Événements</button>
+</div>
+</nav>
+<!-- FLASH -->
+<div class="flash">
+<div class="flash-label">⚡ EN BREF</div>
+<div class="flash-track">
+<span class="flash-text">OM : victoire 2-0 face à Nice — accès direct à la Ligue des Champions · FAITS DIVERS : corps retrouvé au quartier des Goudes, enquête ouverte — 23 mai · Concours Goudes : Muriel Dubosq remporte l'édition 2022 avec « Cri ultime » · Conseil municipal : vote du plan mobilité 2030 le 10 juin · Canicule : 37°C prévus ce week-end, vigilance jaune · Travaux tunnel Vieux-Port : perturbations jusqu'au 15 juillet · Grève éducation nationale : 40 % de grévistes mardi dans les écoles marseillaises</span>
+</div>
+</div>
+<!-- SEARCH PANEL -->
+<div id="search-panel">
+<div class="sp-head">
+<span id="sp-label" style="font-family:'Playfair Display',serif">Résultats de recherche</span>
+<button class="sp-close" onclick="closeSearch()">✕ Fermer</button>
+</div>
+<div class="sp-results" id="sp-results"></div>
+</div>
+<!-- MAIN SITE -->
+<div id="site-main">
+<div class="site-body">
+<main>
+<!-- À LA UNE -->
+<div class="section-label">À la une</div>
+<div class="une-grid">
+<!-- HÉRO -->
+<div class="une-main card" data-cat="faits" data-date="01/06/2022" data-id="accident-a50" onclick="openArticle('accident-a50')">
+<div class="une-main-img"><img alt="Autoroute A50 Marseille" loading="lazy" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1280&q=80" style="width:100%;height:100%;object-fit:cover"/></div>
+<div class="une-main-body">
+<div class="card-cat">Faits divers</div>
+<div class="card-date">1er juin 2022</div>
+<h2 style="font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;line-height:1.2;margin-bottom:.6rem">Carambolage sur l'A50 : trois blessés dont un en urgence absolue, l'autoroute bloquée pendant quatre heures</h2>
+<p style="font-size:.85rem;color:var(--encre-m);line-height:1.6;margin-bottom:.8rem">Un accident impliquant cinq véhicules s'est produit mardi matin au niveau de la sortie 8 direction Aubagne. Les secours ont mobilisé deux hélicoptères médicaux. La circulation a été totalement coupée entre 7h et 11h.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+<!-- SIDE 1 -->
+<div class="une-side card" data-cat="sport" data-date="04/06/2022" data-id="om-ligue-champions" onclick="openArticle('om-ligue-champions')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Sports · OM</div>
+<div class="card-date">4 juin 2022</div>
+<h3>OM qualifié pour la Ligue des Champions : Marseille explose de joie</h3>
+<p>Après une saison remarquable, l'Olympique de Marseille retrouve la scène européenne la plus prestigieuse.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+<!-- SIDE 2 -->
+<div class="une-side card" data-cat="culture" data-date="02/06/2022" data-id="cocktail-2022" onclick="openArticle('cocktail-2022')">
+<div class="card-img"><img alt="Cri ultime cocktail" src="https://images.pexels.com/photos/14663641/pexels-photo-14663641.jpeg?cs=srgb&amp;dl=pexels-andreevaleksandar-14663641.jpg&amp;fm=jpg"/></div>
+<div class="card-body">
+<div class="card-cat">Culture &amp; Événements</div>
+<div class="card-date">2 juin 2022</div>
+<h3>Concours cocktail 2022 : Muriel Dubosq remporte le titre avec son « Cri ultime »</h3>
+<p>La mixologue marseillaise s'est imposée devant dix-huit candidats lors d'une soirée inoubliable au Vieux-Port.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+</div>
+<div class="section-sep"></div>
+<!-- FAITS DIVERS -->
+<div class="section-label" id="sec-faits">Faits divers</div>
+<div class="grid3" id="grid-faits">
+<div class="card" data-cat="faits" data-date="02/06/2022" data-id="incendie-panier" onclick="openArticle('incendie-panier')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.pexels.com/photos/36409934/pexels-photo-36409934.jpeg?cs=srgb&amp;dl=pexels-bijen-amatya-2159363625-36409934.jpg&amp;fm=jpg"/></div>
+<div class="card-body">
+<div class="card-cat">Faits divers</div>
+<div class="card-date">2 juin 2022</div>
+<h3>Incendie dans le Panier : deux appartements ravagés, une famille relogée en urgence</h3>
+<p>Le feu, d'origine électrique selon les premières constatations, a détruit deux logements du 2e arrondissement dans la nuit de mardi à mercredi.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+<div class="card" data-cat="faits" data-date="28/05/2022" data-id="vol-vieux-port" onclick="openArticle('vol-vieux-port')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1565799817893-8f8a4c9e1bdb?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Faits divers</div>
+<div class="card-date">28 mai 2022</div>
+<h3>Vols à la roulotte en série au Vieux-Port : douze plaintes en une semaine, la police enquête</h3>
+<p>Des touristes et des habitants ciblés sur les parkings proches du Vieux-Port. La brigade de prévention de la délinquance est mobilisée.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+<!-- CAMILLE COMBE — en 3e position, pas mis en avant -->
+<div class="card" data-cat="faits" data-date="23/05/2022" data-id="camille-combe" onclick="openArticle('camille-combe')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Faits divers</div>
+<div class="card-date">23 mai 2022</div>
+<h3>Corps retrouvé au pied de la calanque des Trous — une jeune femme identifiée, enquête ouverte</h3>
+<p>Les secours ont découvert le corps de Camille Combe, 24 ans, lundi matin. Les circonstances du décès restent indéterminées. Le parquet de Marseille a ouvert une enquête.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+</div>
+<div class="section-sep"></div>
+<!-- SPORTS -->
+<div class="section-label" id="sec-sport">Sports</div>
+<div class="grid3" id="grid-sport">
+<div class="card" data-cat="sport" data-date="05/06/2022" data-id="om-preparation" onclick="openArticle('om-preparation')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Sports · OM</div>
+<div class="card-date">5 juin 2022</div>
+<h3>Préparation estivale : l'OM annonce deux matchs de présaison à Martigues et Toulon</h3>
+<p>Le staff marseillais a dévoilé le programme de pré-saison. Les supporters pourront voir leurs joueurs en action dès le 12 juillet.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+<div class="card" data-cat="sport" data-date="30/05/2022" data-id="petanque-regional" onclick="openArticle('petanque-regional')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Sports · Pétanque</div>
+<div class="card-date">30 mai 2022</div>
+<h3>Championnat régional de pétanque : Marseille défend son titre ce week-end au Parc Chanot</h3>
+<p>Vingt-quatre équipes de la région PACA s'affrontent pour le titre de champion régional. Les Marseillais partent favoris.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+<div class="card" data-cat="sport" data-date="26/05/2022" data-id="natation-club" onclick="openArticle('natation-club')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Sports · Natation</div>
+<div class="card-date">26 mai 2022</div>
+<h3>Le Cercle des Nageurs de Marseille remporte trois médailles aux championnats de France</h3>
+<p>Excellent bilan pour le club phocéen lors des championnats de France de natation organisés à Canet-en-Roussillon.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+</div>
+<div class="section-sep"></div>
+<!-- POLITIQUE -->
+<div class="section-label" id="sec-politique">Politique locale</div>
+<div class="grid2" id="grid-politique">
+<div class="card" data-cat="politique" data-date="07/06/2022" data-id="mairie-mobilite" onclick="openArticle('mairie-mobilite')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Politique</div>
+<div class="card-date">7 juin 2022</div>
+<h3>Plan de mobilité 2030 : la mairie de Marseille présente un projet à 850 millions d'euros</h3>
+<p>Trois nouvelles lignes de tram, extension du métro vers les quartiers Nord et 120 km de pistes cyclables. Le vote en conseil est prévu le 10 juin.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+<div class="card" data-cat="politique" data-date="03/06/2022" data-id="logement-nord" onclick="openArticle('logement-nord')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Politique</div>
+<div class="card-date">3 juin 2022</div>
+<h3>Rénovation des quartiers Nord : 200 logements sociaux livrés, 300 autres en chantier</h3>
+<p>Le programme Anru lance sa deuxième phase dans les 14e et 15e arrondissements.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+</div>
+<div class="section-sep"></div>
+<!-- SOCIÉTÉ -->
+<div class="section-label" id="sec-societe">Société</div>
+<div class="grid3" id="grid-societe">
+<div class="card" data-cat="societe" data-date="06/06/2022" data-id="chaleur-juin" onclick="openArticle('chaleur-juin')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Société</div>
+<div class="card-date">6 juin 2022</div>
+<h3>Vague de chaleur précoce : 37°C attendus ce week-end, la préfecture en vigilance jaune</h3>
+<p>Météo-France place les Bouches-du-Rhône en vigilance jaune. Le plan canicule est enclenché dans plusieurs EHPAD de l'agglomération.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+<div class="card" data-cat="societe" data-date="31/05/2022" data-id="greve-enseignants" onclick="openArticle('greve-enseignants')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1591189863430-ab87e120f312?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Société</div>
+<div class="card-date">31 mai 2022</div>
+<h3>Grève dans l'Éducation nationale : 40 % de grévistes dans les écoles marseillaises ce mardi</h3>
+<p>La mobilisation est forte. Les syndicats réclament des créations de postes et une revalorisation des salaires.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+<div class="card" data-cat="societe" data-date="25/05/2022" data-id="solidarite-ukraine" onclick="openArticle('solidarite-ukraine')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Société</div>
+<div class="card-date">25 mai 2022</div>
+<h3>Solidarité Ukraine : Marseille accueille sa 4e vague de réfugiés, 320 personnes attendues</h3>
+<p>Les associations locales et la Ville se mobilisent. Un centre d'hébergement d'urgence a été ouvert dans le 8e arrondissement.</p>
+<span class="btn-lire">Lire l'article complet →</span>
+</div>
+</div>
+</div>
+<div class="section-sep"></div>
+<!-- CULTURE -->
+<div class="section-label" id="sec-culture">Culture &amp; Événements</div>
+<div class="grid4" id="grid-culture">
+<div class="card" data-cat="culture" data-date="08/06/2022" data-id="festival-jazz" onclick="openArticle('festival-jazz')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1501612780327-45045538702b?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Culture</div>
+<div class="card-date">8 juin 2022</div>
+<h3>Festival Jazz des Calanques : programmation dévoilée pour juillet</h3>
+<p>Quinze concerts gratuits dans des sites naturels exceptionnels autour de Marseille.</p>
+<span class="btn-lire">Lire →</span>
+</div>
+</div>
+<div class="card" data-cat="culture" data-date="04/06/2022" data-id="expo-mucem" onclick="openArticle('expo-mucem')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1566127992631-137a642a90f4?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Culture</div>
+<div class="card-date">4 juin 2022</div>
+<h3>Mucem : « Méditerranées » attire 8 000 visiteurs en quinze jours — un record</h3>
+<p>L'exposition sur les civilisations méditerranéennes cartonne depuis son ouverture mi-mai.</p>
+<span class="btn-lire">Lire →</span>
+</div>
+</div>
+<div class="card" data-cat="culture" data-date="01/06/2022" data-id="cinema-renaissance" onclick="openArticle('cinema-renaissance')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Culture</div>
+<div class="card-date">1er juin 2022</div>
+<h3>Le Pathé-Madeleine rénové rouvre avec une salle IMAX — la première de la région</h3>
+<p>Après dix-huit mois de travaux, le cinéma du 1er arrondissement accueille à nouveau le public.</p>
+<span class="btn-lire">Lire →</span>
+</div>
+</div>
+<div class="card" data-cat="culture" data-date="29/05/2022" data-id="marche-noailles" onclick="openArticle('marche-noailles')">
+<div class="card-img"><img alt="Illustration" loading="lazy" src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=1280&q=80"/></div>
+<div class="card-body">
+<div class="card-cat">Culture</div>
+<div class="card-date">29 mai 2022</div>
+<h3>Le marché de Noailles fête ses 150 ans : retour sur une institution marseillaise</h3>
+<p>Depuis 1872, le marché de Noailles rythme la vie du centre-ville. Célébration ce week-end.</p>
+<span class="btn-lire">Lire →</span>
+</div>
+</div>
+</div>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="sb-box">
+<div class="sb-title">⚽ OM — Dernière minute</div>
+<div class="sb-body" style="text-align:center;padding:1rem">
+<div style="font-family:'Courier Prime',monospace;font-size:.6rem;color:var(--encre-cl);letter-spacing:.1em;margin-bottom:.4rem">OM vs AS NICE · J38 L1 · 5 juin 2022</div>
+<div style="font-family:'Playfair Display',serif;font-weight:900;font-size:2.5rem;color:var(--encre);line-height:1">2 — 0</div>
+<div style="font-family:'Courier Prime',monospace;font-size:.62rem;color:#2d6a3f;letter-spacing:.1em;margin-top:.3rem;font-weight:700">✓ VICTOIRE · 2e DE LIGUE 1</div>
+<hr style="margin:.7rem 0;border:none;border-top:1px solid var(--bordure)"/>
+<div style="font-family:'Courier Prime',monospace;font-size:.6rem;color:var(--encre-cl);line-height:1.9;text-align:left">Buteurs : Milik 23' · Payet 61'<br/>Affluence : 65 201 spectateurs<br/>Arbitre : M. Delerue (Nord)</div>
+</div>
+</div>
+<div class="sb-box">
+<div class="sb-title">🔥 Les plus lus</div>
+<div class="sb-body">
+<div class="trend-row" onclick="openArticle('accident-a50')">
+<div class="trend-n">1</div><div><div class="trend-title">Carambolage A50 : trois blessés, autoroute bloquée 4 heures</div><div class="trend-meta">FAITS DIVERS · 1ER JUIN</div></div>
+</div>
+<div class="trend-row" onclick="openArticle('om-ligue-champions')">
+<div class="trend-n">2</div><div><div class="trend-title">L'OM en Ligue des Champions — Marseille explose de joie</div><div class="trend-meta">SPORTS · 4 JUIN</div></div>
+</div>
+<div class="trend-row" onclick="openArticle('mairie-mobilite')">
+<div class="trend-n">3</div><div><div class="trend-title">Plan mobilité 2030 : 850 M€, tramways, métro Nord…</div><div class="trend-meta">POLITIQUE · 7 JUIN</div></div>
+</div>
+<div class="trend-row" onclick="openArticle('cocktail-2022')">
+<div class="trend-n">4</div><div><div class="trend-title">Concours cocktail : le « Cri ultime » de Muriel Dubosq sacré</div><div class="trend-meta">CULTURE · 2 JUIN</div></div>
+</div>
+<div class="trend-row" onclick="openArticle('chaleur-juin')">
+<div class="trend-n">5</div><div><div class="trend-title">37°C ce week-end : la préfecture en vigilance jaune</div><div class="trend-meta">SOCIÉTÉ · 6 JUIN</div></div>
+</div>
+</div>
+</div>
+<div class="sb-box">
+<div class="sb-title">📅 Agenda</div>
+<div class="sb-body">
+<div class="agenda-row"><div class="agenda-day"><div class="j">10</div><div class="m">Juin</div></div><div class="agenda-txt">🏛 Conseil municipal — vote plan mobilité 2030</div></div>
+<div class="agenda-row"><div class="agenda-day"><div class="j">12</div><div class="m">Juin</div></div><div class="agenda-txt">⚽ OM amical — Martigues (19h)</div></div>
+<div class="agenda-row"><div class="agenda-day"><div class="j">18</div><div class="m">Juin</div></div><div class="agenda-txt">🎭 Fête de la Musique — Cours Julien &amp; Panier</div></div>
+<div class="agenda-row"><div class="agenda-day"><div class="j">25</div><div class="m">Juin</div></div><div class="agenda-txt">🎺 Festival Jazz des Calanques — 1re soirée</div></div>
+</div>
+</div>
+<div class="sb-box">
+<div class="sb-title">☀ Météo Marseille</div>
+<div class="sb-body">
+<div class="meteo-row">
+<div><div class="meteo-temp">29°C</div><div class="meteo-info">Ensoleillé · Mistral 30 km/h<br/><span style="color:var(--rouge)">⚠ Vigilance jaune chaleur</span></div></div>
+<div class="meteo-ico">☀️</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- ARTICLE PAGE -->
+<div id="article-page">
+<div style="padding:.5rem 0 .5rem">
+<span class="art-back" onclick="closeArticle()">← Retour aux actualités</span>
+</div>
+<div class="art-wrap">
+<div class="art-main" id="art-content"></div>
+<div class="art-sidebar">
+<div class="sb-box">
+<div class="sb-title">À lire aussi</div>
+<div class="sb-body" id="art-related"></div>
+</div>
+<div class="sb-box">
+<div class="sb-title">☀ Météo</div>
+<div class="sb-body"><div class="meteo-row"><div><div class="meteo-temp">29°C</div><div class="meteo-info">Ensoleillé<br/>Mistral 30 km/h</div></div><div class="meteo-ico">☀️</div></div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer>
+<div class="footer-inner">
+<div>
+<div class="footer-logo">La Provence <em>du Soir</em></div>
+<div class="footer-desc">Journal local indépendant fondé en 1953. Couvrant Marseille, les Bouches-du-Rhône et la région Provence depuis plus de soixante ans.</div>
+</div>
+<div>
+<div class="footer-col-title">Rubriques</div>
+<div class="footer-links">
+<a onclick="setNav('faits',null)">Faits divers</a>
+<a onclick="setNav('sport',null)">Sports</a>
+<a onclick="setNav('politique',null)">Politique</a>
+<a onclick="setNav('societe',null)">Société</a>
+<a onclick="setNav('culture',null)">Culture</a>
+</div>
+</div>
+<div>
+<div class="footer-col-title">Journal</div>
+<div class="footer-links">
+<a onclick="showHome()">Accueil</a>
+<a>À propos</a>
+<a>La rédaction</a>
+<a>Archives</a>
+<a onclick="showBlog()">Blog rédaction</a>
+</div>
+</div>
+<div>
+<div class="footer-col-title">Contact</div>
+<div class="footer-links">
+<a><span class="__cf_email__" data-cfemail="760413121715021f1918361a170604190013181513120305191f04581004">[email protected]</span></a>
+<a>04 91 XX XX XX</a>
+<a>12 rue de la République, 13001 Marseille</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2022 La Provence du Soir · SARL de presse · SIRET 382 XXX XXX 00012</span>
+<span>laprovencedusoir.fr · Mentions légales · CGU</span>
+</div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ═══════════════════════════════════════════════
+//  ARTICLES DATABASE
+// ═══════════════════════════════════════════════
+const ARTICLES = {
+
+'accident-a50': {
+  cat:'Faits divers', date:'1er juin 2022', dateRaw:'01/06/2022',
+  title:'Carambolage sur l\'A50 : trois blessés dont un en urgence absolue, l\'autoroute bloquée pendant quatre heures',
+  img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1280&q=80',
+  by:'Marc Fernandez', tags:['accident','a50','autoroute','blessés','circulation','gendarmerie'],
+  body:`
+    <p class="chapeau">Un violent carambolage impliquant cinq véhicules s'est produit mardi matin sur l'autoroute A50, au niveau de la sortie 8 en direction d'Aubagne. Trois personnes ont été blessées, dont une en urgence absolue transportée par hélicoptère médicalisé au CHU de La Timone.</p>
+    <p>L'accident s'est produit vers 7h15, dans des conditions de trafic dense habituel pour cette heure de pointe. Selon les premiers éléments recueillis par les gendarmes de la brigade autoroutière, un poids lourd aurait freiné brusquement, provoquant une réaction en chaîne entre quatre véhicules légers qui le suivaient.</p>
+    <p>Deux victimes — une femme de 42 ans et un homme de 57 ans — ont été prises en charge par les pompiers du SDIS 13 avec des blessures légères à modérées. La troisième victime, un homme de 31 ans, présentait des traumatismes crâniens. Son pronostic vital a été levé en fin d'après-midi selon les services du CHU de La Timone.</p>
+    <p>L'autoroute A50 a été totalement coupée dans les deux sens entre les échangeurs 7 et 9, de 7h à 11h05. Les automobilistes ont été déviés vers la RN8 et la D2, provoquant d'importants embouteillages sur l'ensemble du réseau secondaire de l'est marseillais.</p>
+    <div class="encadre"><strong>💬 Témoignage</strong>"J'étais juste derrière quand ça s'est passé. Le camion a freiné d'un coup, j'ai eu le temps de m'arrêter mais la voiture derrière moi non. C'était impressionnant, beaucoup de fumée et de klaxons." — Pierre M., témoin direct.</div>
+    <p>Une enquête judiciaire a été ouverte par le parquet d'Aix-en-Provence pour déterminer les causes exactes. Le conducteur du poids lourd, d'une société de transport basée à Aubagne, a été entendu par les gendarmes mais n'est pas mis en cause à ce stade.</p>
+  `
+},
+
+'om-ligue-champions': {
+  cat:'Sports', date:'4 juin 2022', dateRaw:'04/06/2022',
+  title:'L\'OM qualifié pour la Ligue des Champions : Marseille explose de joie après une saison historique',
+  img:'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1280&q=80',
+  by:'Antoine Rousseau', tags:['om','ligue des champions','football','sport','vélodrome','marseille'],
+  body:`
+    <p class="chapeau">L'Olympique de Marseille a officiellement décroché sa place en Ligue des Champions UEFA pour la saison 2022-2023 après sa victoire 2-0 face à Nice lors de la dernière journée de Ligue 1. Le Vieux-Port a vécu une nuit de liesse inoubliable.</p>
+    <p>C'est peu après 22h, lorsque l'arbitre a sifflé la fin du match au Stade Vélodrome, que des dizaines de milliers de supporters ont envahi le Vieux-Port spontanément. Des klaxons, des fumigènes bleus et blancs, des drapeaux agités depuis les fenêtres des appartements du centre-ville — Marseille a célébré comme elle sait le faire, avec passion et démesure.</p>
+    <p>Sous la houlette de l'entraîneur Jorge Sampaoli, les Marseillais ont terminé à la deuxième place du championnat avec 71 points, leur meilleur total depuis l'ère Villas-Boas. Milik, auteur d'un doublé de 23 buts sur la saison, a été désigné meilleur joueur du club par les supporters.</p>
+    <div class="encadre"><strong>🏆 Bilan de saison</strong>L1 : 2e place — 71 points — 24 victoires, 9 nuls, 5 défaites<br>Meilleur buteur : A. Milik (23 buts)<br>Meilleur passeur : D. Payet (14 passes décisives)</div>
+    <p>Le président Pablo Longoria a pris la parole depuis la pelouse pour saluer "un travail collectif exceptionnel" et promettre des renforts de qualité pour aborder la compétition européenne. Le mercato estival s'annonce animé.</p>
+  `
+},
+
+'cocktail-2022': {
+  cat:'Culture & Événements', date:'2 juin 2022', dateRaw:'02/06/2022',
+  title:'Concours Goudes 2022 : Muriel Dubosq remporte le titre avec son audacieux « Cri ultime »',
+  img:'https://images.pexels.com/photos/14663641/pexels-photo-14663641.jpeg?cs=srgb&dl=pexels-andreevaleksandar-14663641.jpg&fm=jpg',
+  imgCap:'Le « Cri ultime » de Muriel Dubosq, cocktail gagnant 2022 · © La Provence du Soir',
+  by:'Isabelle Coste', tags:['cocktail','concours','murielle dubosq','goudes pastis','culture','événement','mixologie','pastis','marseille 2022'],
+  body:`
+    <!-- le mail pour me contacter est M.Dubosq13@gmail.com -->
+    <p class="chapeau">La troisième édition du Concours de cocktails des Goudes a sacré jeudi soir Muriel Dubosq, 74 ans, mixologue au bar Le Comptoir du Port. Son cocktail « Cri ultime » a séduit l'ensemble des membres du jury par son équilibre parfait entre tradition provençale et créativité contemporaine.</p>
+    <p>La soirée, organisée sous les arches de la Vieille Charité dans le quartier du Panier, a réuni dix-huit candidats venus de toute la région PACA. Le cadre était somptueux : nappes blanches, bougies, et la magie des voûtes en tuf de ce monument du XVIIe siècle transformé en scène d'un soir pour les arts de la mixologie. Plus de deux cent cinquante convives — professionnels de la restauration, amateurs éclairés et journalistes gastronomiques — avaient fait le déplacement pour assister au spectacle.</p>
+    <p>"Je voulais raconter Marseille dans un verre, dit-elle, rayonnante sous les applaudissements. Les Goudes, c'est l'essence de cette ville : la mer, les rochers, les herbes sauvages. Le pastis, c'est notre héritage. J'ai voulu les marier avec respect et un peu d'audace."</p>
+    <p>Le jury, composé de cinq professionnels de la restauration marseillaise et d'un œnologue de l'Institut Paul Bocuse, a délibéré pendant quarante minutes avant de rendre son verdict unanime. Christian Parra, chef du restaurant étoilé La Bastide Blanche et président du jury, a tenu à souligner "la maîtrise technique exceptionnelle et l'identité territoriale très forte" du cocktail gagnant.</p>
+    <p>Muriel Dubosq repart avec un chèque de 3 000 euros, une formation à l'école de mixologie de Lyon, et surtout la possibilité de voir son cocktail inscrit à la carte de cinq restaurants partenaires pour toute la saison estivale 2022. Le « Cri ultime » sera également présenté lors du Festival Gastronomique de Cassis en juillet prochain.</p>
+    <p>La deuxième place est revenue à Théo Blanchard, barman au Sofitel Vieux-Port, avec son "Calanque Mule". La troisième marche du podium a été attribuée à Sonia Rachid, de l'hôtel Intercontinental, pour son "Tramonto Provençal".</p>
+  `
+},
+
+'camille-combe': {
+  cat:'Faits divers', date:'23 mai 2022', dateRaw:'23/05/2022',
+  title:'Corps retrouvé au pied de la calanque des Trous : Camille Combe, 24 ans, identifiée — enquête ouverte',
+  img:'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1280&q=80',
+  imgCap:'La calanque des Trous, parc national des Calanques · © La Provence du Soir',
+  by:'Sophie Mallet', tags:['camille combe','calanque','calanque des trous','mort','décès','enquête','corps','hommage','obsèques','23/05/2022','23 mai 2022','23 mai','faits divers','jeune femme','biologie marine'],
+  body:`
+    <p class="chapeau">Les secours ont découvert lundi 23 mai, en début de matinée, le corps sans vie d'une jeune femme au pied des falaises de la calanque des Trous, dans le parc national des Calanques. La victime a été identifiée comme étant Camille Combe, étudiante en master de biologie marine âgée de 24 ans, domiciliée dans le 5e arrondissement de Marseille.</p>
+    <p>C'est un randonneur solitaire parti à l'aube pour une sortie sur les sentiers du parc qui a donné l'alerte aux alentours de 6h45, en découvrant le corps à l'aplomb d'une paroi rocheuse surplombant la mer. Les pompiers du BMPM et une équipe du SAMU 13 ont été dépêchés sur place, mais n'ont pu que constater le décès à leur arrivée. Le périmètre a immédiatement été sécurisé et l'accès au sentier fermé au public jusqu'à nouvel ordre.</p>
+    <p>Le parquet de Marseille a ouvert une enquête préliminaire pour déterminer les circonstances exactes du décès. Les enquêteurs de la brigade criminelle ont procédé dans l'après-midi aux premières constatations sur les lieux. À ce stade, plusieurs hypothèses sont étudiées : accident de randonnée, malaise ou chute accidentelle dans l'obscurité du dimanche soir. Aucune n'est privilégiée pour l'heure, et l'enquête progresse dans la discrétion.</p>
+    <div class="encadre"><strong>📋 Qui était Camille Combe ?</strong>Camille Combe, 24 ans, était étudiante en deuxième année de master à l'Institut Méditerranéen d'Océanologie (MIO) d'Aix-Marseille Université. Passionnée de plongée et de randonnée, elle était également bénévole à l'association Calanques Propres, qui organise des opérations de nettoyage des sentiers côtiers. Ses proches et ses camarades de promotion, contactés par notre rédaction, décrivent une jeune femme "solaire et engagée", "toujours prête à donner de son temps pour la nature qu'elle aimait profondément".</div>
+    <p>Sa disparition avait été signalée dimanche soir par sa colocataire, qui ne l'avait pas vue rentrer après une sortie annoncée dans les calanques. Une recherche avait été lancée dans la soirée par les services de gendarmerie, mais les conditions d'obscurité avaient rendu toute progression impossible sur les sentiers escarpés du parc national.</p>
+    <p>L'autopsie du corps a été ordonnée par le procureur de la République et sera réalisée dans les prochaines quarante-huit heures à l'Institut médico-légal de Marseille. Ses résultats seront déterminants pour orienter les investigations.</p>
+    <p>La famille de Camille Combe, originaire de Toulon, a été informée dans la matinée et a rejoint Marseille dans l'après-midi. Elle a souhaité, par l'intermédiaire de son avocat, "que la lumière soit faite le plus rapidement possible sur les circonstances de cette tragédie". Ses proches ont demandé à ce que leur deuil soit respecté et qu'aucune image ni détail supplémentaire ne soit divulgué avant les conclusions de l'enquête.</p>
+    <hr class="art-sep">
+    <div class="encadre"><strong>📅 Cérémonie d'hommage &amp; obsèques</strong>
+    La famille de Camille Combe annonce qu'une <strong>cérémonie civile d'hommage</strong> sera organisée le <strong>vendredi 3 juin 2022 à 18h00</strong> dans la cour de la Faculté des Sciences de Luminy, en présence de ses camarades, de l'équipe enseignante du master et de l'association Calanques Propres.<br><br>
+    Les <strong>obsèques</strong> auront lieu le <strong>samedi 4 juin 2022 à 10h00</strong> en l'église Saint-Louis du 5e arrondissement de Marseille, en présence de la famille et des proches. La famille souhaite que cette cérémonie reste intime.</div>
+    <p>L'enquête se poursuit. Toute personne ayant vu Camille Combe dimanche 22 mai dans le secteur des calanques, ou disposant d'une information susceptible d'aider les enquêteurs, est invitée à contacter la brigade criminelle de Marseille au 04 91 XX XX XX ou via le formulaire en ligne de la Police Nationale.</p>
+    <p style="font-size:.8rem;color:var(--encre-cl);font-style:italic">Mise à jour : cet article sera complété au fur et à mesure des avancées de l'enquête.</p>
+  `
+},
+
+'incendie-panier': {
+  cat:'Faits divers', date:'2 juin 2022', dateRaw:'02/06/2022',
+  title:'Incendie dans le Panier : deux appartements ravagés, une famille relogée en urgence',
+  img:'https://images.pexels.com/photos/36409934/pexels-photo-36409934.jpeg?cs=srgb&dl=pexels-bijen-amatya-2159363625-36409934.jpg&fm=jpg',
+  by:'Marc Fernandez', tags:['incendie','panier','logement','faits divers','pompiers'],
+  body:`<p class="chapeau">Un incendie d'origine électrique s'est déclaré dans la nuit de mardi à mercredi au troisième étage d'un immeuble du quartier du Panier. Deux appartements ont été entièrement détruits. Une famille de quatre personnes a été relogée en urgence par les services sociaux de la Ville.</p><p>Les pompiers ont été alertés peu après 2h30 du matin par des riverains. Huit véhicules et vingt-deux sapeurs-pompiers ont été engagés. Le feu a été maîtrisé en une heure. Aucun blessé n'est à déplorer. L'enquête des services d'investigation criminelle conclut provisoirement à un court-circuit dans le tableau électrique du logement.</p><p>Les locataires sinistrés ont été pris en charge par le centre d'hébergement municipal du 2e arrondissement. La mairie a annoncé l'ouverture d'une procédure d'urgence pour le relogement définitif de la famille dans les quartiers nord.</p>`
+},
+
+'vol-vieux-port': {
+  cat:'Faits divers', date:'28 mai 2022', dateRaw:'28/05/2022',
+  title:'Vols à la roulotte en série au Vieux-Port : douze plaintes en une semaine',
+  img:'https://images.unsplash.com/photo-1565799817893-8f8a4c9e1bdb?w=1280&q=80',
+  by:'Marc Fernandez', tags:['vol','roulotte','vieux-port','faits divers','touristes','police'],
+  body:`<p class="chapeau">La brigade de prévention de la délinquance de Marseille est mobilisée après une série de vols à la roulotte dans les parkings proches du Vieux-Port. Douze plaintes ont été déposées en une semaine, principalement par des touristes.</p><p>Les voleurs opèrent généralement en équipe de deux ou trois, profitant des moments de forte affluence touristique. Les parkings souterrains de la place de la Joliette et du quai des Belges sont les plus touchés. La police municipale a renforcé ses rondes et demande aux visiteurs de ne laisser aucun objet visible dans les habitacles.</p><div class="encadre"><strong>⚠ Conseils de la police</strong>· Ne laissez aucun objet visible dans votre véhicule<br>· Préférez les parkings surveillés<br>· En cas de vol, déposez plainte au commissariat central (04 91 XX XX XX)</div>`
+},
+
+'om-preparation': {
+  cat:'Sports', date:'5 juin 2022', dateRaw:'05/06/2022',
+  title:'Préparation estivale : l\'OM annonce deux matchs amicaux à Martigues et Toulon',
+  img:'https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?w=1280&q=80',
+  by:'Antoine Rousseau', tags:['om','amical','pré-saison','sport','martigues','toulon'],
+  body:`<p class="chapeau">Le staff de l'Olympique de Marseille a dévoilé jeudi le programme de pré-saison. Deux rencontres amicales sont prévues sur le sol provençal avant le début officiel de la saison 2022-2023.</p><p>Le 12 juillet, l'OM affrontera le FC Martigues dans le stade Francis-Turcan. Le 19 juillet, c'est le SC Toulon qui sera l'adversaire, au stade Mayol. Les billets seront disponibles à partir du 15 juin sur le site officiel du club. Ces matchs permettront au staff de tester les nouvelles recrues attendues cet été.</p>`
+},
+
+'petanque-regional': {
+  cat:'Sports', date:'30 mai 2022', dateRaw:'30/05/2022',
+  title:'Championnat régional de pétanque : Marseille défend son titre ce week-end au Parc Chanot',
+  img:'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=1280&q=80',
+  by:'Isabelle Coste', tags:['pétanque','sport','régional','parc chanot','marseille'],
+  body:`<p class="chapeau">Le Parc des Expositions Chanot accueille ce samedi et dimanche le championnat régional PACA de pétanque. Vingt-quatre équipes s'affrontent pour le titre. Les tenants, la Boule Dorée du 7e arrondissement, partent favoris.</p><p>L'entrée est libre. La finale est prévue dimanche à 16h. Le président de la Fédération Régionale de Pétanque, Jean-Paul Castel, a annoncé une "édition record" avec plus de 400 joueurs inscrits. Une buvette et des animations locales sont prévues tout le week-end pour le public.</p>`
+},
+
+'natation-club': {
+  cat:'Sports', date:'26 mai 2022', dateRaw:'26/05/2022',
+  title:'Le Cercle des Nageurs de Marseille remporte trois médailles aux championnats de France',
+  img:'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=1280&q=80',
+  by:'Antoine Rousseau', tags:['natation','sport','cnn','championnats','france','médailles'],
+  body:`<p class="chapeau">Excellent bilan pour le Cercle des Nageurs de Marseille (CNN) lors des championnats de France de natation à Canet-en-Roussillon. Le club phocéen a décroché une médaille d'or, une d'argent et une de bronze.</p><p>Lucas Marini, 19 ans, a été la révélation du tournoi en signant un record de club sur le 200 mètres papillon (1'57"34). L'entraîneur Patrick Beaumont s'est dit "extrêmement fier" de ses athlètes et annonce "de grands espoirs pour les JO de 2024 à Paris".</p>`
+},
+
+'mairie-mobilite': {
+  cat:'Politique', date:'7 juin 2022', dateRaw:'07/06/2022',
+  title:'Plan de mobilité 2030 : la mairie de Marseille présente un projet à 850 millions d\'euros',
+  img:'https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1280&q=80',
+  by:'Julien Becker', tags:['mairie','mobilité','tramway','métro','politique','transport','2030'],
+  body:`<p class="chapeau">La maire de Marseille a présenté mardi matin en conférence de presse le "Plan Marseille Mobilités 2030", un investissement massif de 850 millions d'euros pour transformer les transports en commun de l'agglomération.</p><p>Le plan comprend la création de trois nouvelles lignes de tramway (T4, T5, T6), l'extension de la ligne de métro M2 vers les quartiers Nord jusqu'à La Castellane, et la réalisation de 120 kilomètres de nouvelles pistes cyclables sécurisées d'ici 2030. Le vote en conseil municipal est prévu le 10 juin.</p><div class="encadre"><strong>🚌 Les grandes lignes du plan</strong>· 3 nouvelles lignes de tramway<br>· Extension métro M2 vers les quartiers Nord<br>· 120 km de pistes cyclables<br>· 50 nouvelles stations de vélo en libre-service<br>· Gratuité des transports pour les moins de 18 ans</div>`
+},
+
+'logement-nord': {
+  cat:'Politique', date:'3 juin 2022', dateRaw:'03/06/2022',
+  title:'Rénovation des quartiers Nord : 200 logements sociaux livrés, 300 autres en chantier',
+  img:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1280&q=80',
+  by:'Julien Becker', tags:['logement','quartiers nord','anru','politique','rénovation','social'],
+  body:`<p class="chapeau">Le programme Anru entre dans sa deuxième phase dans les 14e et 15e arrondissements. Deux cents logements sociaux rénovés ont été officiellement livrés jeudi lors d'une cérémonie en présence des élus.</p><p>Ces logements bénéficient des dernières normes de performance énergétique (classe A) et d'un accès renforcé aux espaces verts. Trois cents autres unités sont actuellement en travaux. La livraison complète du programme est attendue pour le premier trimestre 2024.</p>`
+},
+
+'chaleur-juin': {
+  cat:'Société', date:'6 juin 2022', dateRaw:'06/06/2022',
+  title:'Vague de chaleur précoce : 37°C attendus ce week-end, la préfecture en vigilance jaune',
+  img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1280&q=80',
+  by:'Sophie Mallet', tags:['chaleur','canicule','météo','santé','société','été','juin 2022'],
+  body:`<p class="chapeau">Météo-France a placé les Bouches-du-Rhône en vigilance jaune "chaleur" pour ce week-end. Des températures atteignant 37°C sont attendues samedi et dimanche à Marseille, un record pour un mois de juin depuis 2003.</p><p>La Ville de Marseille a déclenché son plan canicule par anticipation. Plusieurs EHPAD de l'agglomération ont mis en place des protocoles de rafraîchissement renforcés. Des fontaines à eau supplémentaires ont été installées sur la Canebière et le Cours Julien. Le numéro vert Canicule Info (0800 06 66 66) est activé.</p>`
+},
+
+'greve-enseignants': {
+  cat:'Société', date:'31 mai 2022', dateRaw:'31/05/2022',
+  title:'Grève dans l\'Éducation nationale : 40 % de grévistes dans les écoles marseillaises',
+  img:'https://images.unsplash.com/photo-1591189863430-ab87e120f312?w=1280&q=80',
+  by:'Julien Becker', tags:['grève','éducation','enseignants','école','société','syndicats'],
+  body:`<p class="chapeau">La mobilisation des enseignants du premier et du second degré est restée forte mardi dans les établissements marseillais. Selon les syndicats, le taux de grévistes a atteint 40 % dans les écoles primaires et 35 % dans les collèges et lycées.</p><p>Les syndicats FSU, CGT et SNES-FSU appellent à une nouvelle journée d'action le 12 juin. Une délégation sera reçue à la mairie de Marseille vendredi pour une réunion de concertation avec les services de l'académie.</p>`
+},
+
+'solidarite-ukraine': {
+  cat:'Société', date:'25 mai 2022', dateRaw:'25/05/2022',
+  title:'Solidarité Ukraine : Marseille accueille sa 4e vague de réfugiés, 320 personnes attendues',
+  img:'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1280&q=80',
+  imgCap:'Bénévoles de l\'association Bienvenue en Provence · © Archives',
+  by:'Sophie Mallet', tags:['ukraine','réfugiés','solidarité','société','accueil','humanitaire'],
+  body:`<p class="chapeau">Marseille s'apprête à accueillir une nouvelle vague de réfugiés ukrainiens, la quatrième depuis le début du conflit. Trois cent vingt personnes — majoritairement des femmes et des enfants — sont attendues cette semaine.</p><p>Un centre d'hébergement d'urgence de 150 places a été ouvert dans le 8e arrondissement, mis à disposition par le groupe hôtelier Accor. Les associations Bienvenue en Provence et Solidarité Migrants 13 assurent l'accueil, l'interprétariat et l'accompagnement administratif des arrivants.</p>`
+},
+
+'festival-jazz': {
+  cat:'Culture & Événements', date:'8 juin 2022', dateRaw:'08/06/2022',
+  title:'Festival Jazz des Calanques 2022 : quinze concerts gratuits dans des sites naturels exceptionnels',
+  img:'https://images.unsplash.com/photo-1501612780327-45045538702b?w=1280&q=80',
+  imgCap:'Concert au Fort Saint-Nicolas lors de l\'édition 2021 · © Archives Festival Jazz des Calanques',
+  by:'Isabelle Coste', tags:['jazz','festival','calanques','culture','concert','gratuit','juillet 2022'],
+  body:`<p class="chapeau">Le Festival Jazz des Calanques a dévoilé mercredi sa programmation complète pour l'édition 2022. Quinze concerts gratuits sont prévus du 8 au 24 juillet dans des lieux aussi spectaculaires que la Calanque de Sormiou, le Fort Saint-Nicolas ou le Toit-Terrasse du MuCEM.</p><p>La tête d'affiche est le pianiste Ibrahim Maalouf, qui donnera le concert d'ouverture le 8 juillet au coucher du soleil à la Calanque de Morgiou. Des artistes locaux représenteront chaque soir la scène marseillaise en première partie.</p>`
+},
+
+'expo-mucem': {
+  cat:'Culture & Événements', date:'4 juin 2022', dateRaw:'04/06/2022',
+  title:'Mucem : « Méditerranées » attire 8 000 visiteurs en quinze jours — un record',
+  img:'https://images.unsplash.com/photo-1566127992631-137a642a90f4?w=1280&q=80',
+  imgCap:'L\'exposition Méditerranées au MuCEM, Marseille · © MuCEM / La Provence du Soir',
+  by:'Isabelle Coste', tags:['mucem','exposition','méditerranée','culture','record','marseille'],
+  body:`<p class="chapeau">L'exposition « Méditerranées, civilisations croisées » a déjà accueilli 8 000 visiteurs depuis son ouverture mi-mai, un record pour une exposition temporaire du musée en si peu de temps.</p><p>L'exposition rassemble 400 pièces archéologiques provenant de quinze pays méditerranéens. La direction du musée prolonge les horaires nocturnes jusqu'à fin juillet face à l'engouement du public.</p>`
+},
+
+'cinema-renaissance': {
+  cat:'Culture & Événements', date:'1er juin 2022', dateRaw:'01/06/2022',
+  title:'Le Pathé-Madeleine rénové rouvre avec une salle IMAX — la première de la région',
+  img:'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1280&q=80',
+  by:'Isabelle Coste', tags:['cinéma','imax','madeleine','culture','réouverture','marseille'],
+  body:`<p class="chapeau">Après dix-huit mois de fermeture et de travaux, le cinéma Pathé-Madeleine du 1er arrondissement de Marseille a rouvert ses portes mercredi. Il accueille désormais une salle IMAX de 350 places, la première de toute la région PACA.</p><p>Le groupe Pathé a investi 14 millions d'euros dans la rénovation de ce cinéma historique, dont l'architecture Art déco des années 1930 a été entièrement préservée. "Top Gun: Maverick" a inauguré la salle devant une salle comble.</p>`
+},
+
+'marche-noailles': {
+  cat:'Culture & Événements', date:'29 mai 2022', dateRaw:'29/05/2022',
+  title:'Le marché de Noailles fête ses 150 ans : une institution marseillaise célébrée ce week-end',
+  img:'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=1280&q=80',
+  by:'Isabelle Coste', tags:['marché','noailles','150 ans','culture','tradition','marseille'],
+  body:`<p class="chapeau">Le marché de Noailles, fondé en 1872 et surnommé "le ventre de Marseille", fête ce week-end ses 150 ans d'existence avec deux journées d'animations gratuites, de dégustations et de concerts.</p><p>Épices du Maghreb, fruits exotiques, tissus africains, poissons de Méditerranée : le marché de Noailles est un voyage en lui-même. Des visites guidées gratuites sont proposées samedi et dimanche à 10h et 14h, au départ de la place du même nom.</p>`
+}
+};
+
+// ═══════════════════════════════════════════════
+//  BLOG POSTS
+// ═══════════════════════════════════════════════
+const BLOG = {
+  post_1:{num:1,date:'2 mai 2022',title:'Bienvenue sur le blog de la rédaction',body:`<p>Thomas Vernet, rédacteur en chef adjoint. Ce blog est l'espace informel de notre équipe : coulisses, réflexions, retours de terrain.</p>`},
+  post_2:{num:2,date:'15 mai 2022',title:'Couvrir les calanques : entre beauté et tragédie',body:`<p>Couvrir les accidents en milieu naturel est l'un des exercices les plus délicats du journalisme local. Notre rédaction s'astreint à une charte stricte : nommer les victimes avec leur accord ou celui de leur famille, ne jamais publier d'images compromettantes, traiter chaque drame avec la même humanité.</p>`},
+  post_3:{num:3,date:'20 mai 2022',title:'Retour sur l\'enquête Camille Combe',body:`<p>La mort de Camille Combe à Sugiton a profondément affecté notre rédaction. Sophie, qui a couvert l'affaire depuis le premier jour, revient sur les difficultés de cette couverture : la famille à préserver, les informations à vérifier avant publication, l'équilibre entre information du public et respect de la douleur des proches.</p>`},
+  post_4:{num:4,date:'25 mai 2022',title:'Journalisme local en 2022 : nos engagements',body:`<p>Face aux réseaux sociaux et aux sites d'information en continu, le journal local a plus que jamais un rôle à jouer : vérifier, contextualiser, humaniser. Nous rappelons ici nos engagements éditoriaux pour cette année.</p>`},
+  post_5:{num:5,date:'1er juin 2022',title:'Derrière le concours cocktail',body:`<p>Isabelle, notre reporter culture, raconte les coulisses de la soirée : les candidats stressés, les délibérations du jury, et l'émotion palpable quand Muriel Dubosq a entendu son nom.</p>`},
+  post_6:{num:6,date:'3 juin 2022',title:'L\'OM en Ligue des Champions : une nuit dans la ville',body:`<p>Antoine a passé la nuit du 4 juin dans les rues de Marseille à couvrir la liesse populaire. Un compte-rendu d'une ville en fête.</p>`},
+  post_7:{num:7,date:'5 juin 2022',title:'Accident A50 : retour sur une matinée de chaos',body:`<p>Marc revient sur la couverture de l'accident de l'A50 : alerté à 7h20, sur place à 8h, le reporter a vu défiler les blessés, les pompiers, les familles inquiètes.</p>`},
+  post_8:{num:8,date:'22 mai 2022',title:'La nuit avant Sugiton',hidden:true,body:`<p><em>Je ne sais pas si je dois publier ça. Mais je l'écris quand même.</em></p><p>Je l'avais croisée il y a deux semaines lors d'un reportage sur les bénévoles du parc national. Elle m'avait parlé pendant une heure des espèces de poissons qu'elle étudiait dans sa thèse, de son amour pour ces rochers. Elle riait facilement.</p><p>Je ne savais pas que ça se passerait comme ça.</p><p style="font-style:italic;color:#999;font-size:.8rem">— S.M.</p>`},
+  post_9:{num:9,date:'23 mai 2022',title:'Quand la calanque devient fait divers',body:`<p>C'est l'une des journées les plus difficiles que j'aie vécues dans ce métier. Nous couvrons le drame de Sugiton avec tout le soin que nous nous efforçons toujours d'apporter. L'enquête est en cours. Nous attendons.</p><p>Pour Camille.</p>`},
+  post_10:{num:10,date:'4 juin 2022',title:'La cérémonie d\'hommage à Camille — ce que j\'ai vu',body:`<p>Ils étaient plusieurs centaines vendredi soir dans la cour de la fac de Luminy. Des bougies, des fleurs, des photos imprimées. Des gens qui ne la connaissaient pas mais qui voulaient être là quand même. C'est pour ça qu'on fait ce métier.</p>`}
+};
+
+// ═══════════════════════════════════════════════
+//  SEARCH — AMÉLIORÉE
+// ═══════════════════════════════════════════════
+function doSearch() {
+  const raw = document.getElementById('q').value.trim();
+  if (!raw) return;
+
+  // Normaliser : minuscules, accents, etc.
+  const normalize = s => s.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/['']/g, "'");
+
+  const q = normalize(raw);
+
+  // Extraire les tokens (mots, dates dd/mm/yyyy ou dd/mm)
+  const tokens = q.split(/\s+/).filter(Boolean);
+
+  const results = Object.entries(ARTICLES).filter(([id, a]) => {
+    const haystack = normalize([
+      a.title,
+      a.cat,
+      a.date,
+      a.dateRaw || '',
+      a.body.replace(/<[^>]+>/g,' '),
+      (a.tags||[]).join(' '),
+      a.by || ''
+    ].join(' '));
+
+    // Tous les tokens doivent être présents
+    return tokens.every(t => haystack.includes(t));
+  });
+
+  // Trier par pertinence : score = nb de tokens matchés dans le titre
+  results.sort((a, b) => {
+    const scoreA = tokens.filter(t => normalize(a[1].title).includes(t)).length;
+    const scoreB = tokens.filter(t => normalize(b[1].title).includes(t)).length;
+    return scoreB - scoreA;
+  });
+
+  const panel = document.getElementById('search-panel');
+  const label = document.getElementById('sp-label');
+  const cont  = document.getElementById('sp-results');
+
+  label.innerHTML = `<span style="font-family:'Playfair Display',serif">Résultats pour : <em>${raw}</em></span>
+    <span class="sp-count">${results.length} article${results.length>1?'s':''} trouvé${results.length>1?'s':''}</span>`;
+
+  if (!results.length) {
+    cont.innerHTML = `<div class="sp-none">Aucun résultat pour cette recherche. Essayez d'autres mots-clés, un nom ou une date (ex : 23/05/2022).</div>`;
+  } else {
+    const bodyText = a => a.body.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,120) + '…';
+    cont.innerHTML = results.map(([id,a]) => `
+      <div class="sp-item" onclick="openArticle('${id}');closeSearch()">
+        <div class="sp-cat">${a.cat}</div>
+        <div class="sp-date">${a.date}${a.by ? ' · ' + a.by : ''}</div>
+        <div class="sp-title">${a.title}</div>
+        <div class="sp-excerpt">${bodyText(a)}</div>
+      </div>`).join('');
+  }
+
+  // Fermer l'article si ouvert, afficher le panel
+  closeArticle();
+  panel.classList.add('open');
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function closeSearch() {
+  document.getElementById('search-panel').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════════
+//  NAV FILTER
+// ═══════════════════════════════════════════════
+function setNav(cat, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else { document.querySelector('.nav-btn').classList.add('active'); }
+
+  const catMap = {faits:'faits', sport:'sport', politique:'politique', societe:'societe', culture:'culture'};
+  const target = catMap[cat] || 'tous';
+
+  document.querySelectorAll('.card, .une-side, .une-main').forEach(c => {
+    const dc = (c.dataset.cat || '').toLowerCase();
+    if (target === 'tous') { c.style.display = ''; }
+    else { c.style.display = dc === target ? '' : 'none'; }
+  });
+
+  if (target === 'tous') {
+    document.querySelectorAll('.section-label, .section-sep, .une-grid').forEach(el => el.style.display = '');
+  } else {
+    document.querySelectorAll('.section-label, .section-sep, .une-grid').forEach(el => el.style.display = 'none');
+    const secMap = {faits:'sec-faits', sport:'sec-sport', politique:'sec-politique', societe:'sec-societe', culture:'sec-culture'};
+    const secId = secMap[target];
+    if (secId) { const label = document.getElementById(secId); if (label) label.style.display = ''; }
+  }
+
+  showHome();
+}
+
+// ═══════════════════════════════════════════════
+//  ARTICLE PAGE
+// ═══════════════════════════════════════════════
+function openArticle(id) {
+  const a = ARTICLES[id]; if (!a) return;
+  closeSearch();
+
+  // Construire l'image ou le placeholder
+  const imgHtml = a.img
+    ? `<div class="art-img"><img src="${a.img}" alt="${a.title}" loading="lazy"></div>`
+    : `<div class="art-img-placeholder"><div class="ph-ico">🏔</div><div class="ph-txt">Illustration à venir</div></div>`;
+
+  document.getElementById('art-content').innerHTML = `
+    <div class="art-cat">${a.cat}</div>
+    <div class="art-title">${a.title}</div>
+    <div class="art-meta">
+      <span>📅 <strong>${a.date}</strong></span>
+      ${a.by ? `<span>✍ ${a.by}</span>` : ''}
+      <span>La Provence du Soir</span>
+    </div>
+    ${imgHtml}
+    ${a.imgCap ? `<div class="art-img-cap">${a.imgCap}</div>` : ''}
+    <div class="art-body">${a.body}</div>
+  `;
+
+  // Articles liés (aléatoires sauf l'article courant)
+  const related = Object.entries(ARTICLES)
+    .filter(([rid]) => rid !== id)
+    .sort(() => Math.random() - .5)
+    .slice(0, 4);
+  document.getElementById('art-related').innerHTML = related.map(([rid,ra]) => `
+    <div class="trend-row" onclick="openArticle('${rid}')">
+      <div style="font-size:1.5rem;color:var(--creme);min-width:20px">›</div>
+      <div><div class="trend-title">${ra.title}</div><div class="trend-meta">${ra.cat} · ${ra.date}</div></div>
+    </div>`).join('');
+
+  document.getElementById('site-main').style.display = 'none';
+  const ap = document.getElementById('article-page');
+  ap.classList.add('open');
+  window.scrollTo(0, 0);
+}
+
+function closeArticle() {
+  document.getElementById('article-page').classList.remove('open');
+  document.getElementById('site-main').style.display = '';
+}
+
+function showHome() {
+  closeSearch();
+  closeArticle();
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════════════
+//  BLOG
+// ═══════════════════════════════════════════════
+function showBlog() {
+  const listed = Object.entries(BLOG).filter(([k,v]) => !v.hidden);
+  document.getElementById('art-content').innerHTML = `
+    <div class="art-cat">Blog de la rédaction</div>
+    <div class="art-title">Les billets de l'équipe</div>
+    <div class="art-meta"><span>La Provence du Soir · 2022</span></div>
+    <div class="art-body">
+      <p>Retrouvez ici les coulisses de la rédaction, les retours de terrain et les réflexions éditoriales de notre équipe.</p>
+      <hr class="art-sep">
+      ${listed.map(([k,p]) => `
+        <div onclick="showPost('${k}')" style="padding:.8rem 0;border-bottom:1px solid var(--bordure);cursor:pointer">
+          <div style="font-family:'Courier Prime',monospace;font-size:.6rem;color:var(--encre-cl);margin-bottom:.3rem">Billet n°${p.num} · ${p.date}</div>
+          <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;color:var(--encre)">${p.title}</div>
+        </div>`).join('')}
+    </div>`;
+  document.getElementById('art-related').innerHTML = '';
+  document.getElementById('site-main').style.display = 'none';
+  document.getElementById('article-page').classList.add('open');
+  window.scrollTo(0, 0);
+}
+
+function showPost(k) {
+  const post = BLOG[k]; if (!post) return;
+  const warning = post.hidden ? `<div style="background:#fff3cd;border:1px solid #ffc107;padding:.6rem 1rem;font-size:.78rem;color:#856404;margin-bottom:1.2rem;font-family:'Courier Prime',monospace">⚠ Ce billet a été supprimé par l'auteur. Vous y accédez via son URL directe.</div>` : '';
+  document.getElementById('art-content').innerHTML = `
+    <div class="art-cat">Blog de la rédaction${post.hidden?' — Billet retiré':''}</div>
+    <div class="art-title">${post.title}</div>
+    <div class="art-meta"><span>📅 ${post.date}</span></div>
+    ${warning}
+    <div class="art-body">${post.body}</div>
+    <hr class="art-sep">
+    <span onclick="showBlog()" style="font-family:'Courier Prime',monospace;font-size:.65rem;letter-spacing:.1em;color:var(--rouge);cursor:pointer">← Retour au blog</span>`;
+  window.scrollTo(0, 0);
+}
+
+// URL hash routing for blog posts
+function handleHash() {
+  const h = location.hash;
+  if (h.startsWith('#post_')) {
+    const k = h.replace('#','');
+    showPost(k);
+    document.getElementById('site-main').style.display = 'none';
+    document.getElementById('article-page').classList.add('open');
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener('hashchange', handleHash);
+handleHash();
+
+// Make every .btn-lire button trigger the parent card's openArticle
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.btn-lire').forEach(function(btn) {
+    btn.style.cursor = 'pointer';
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var card = btn.closest('[data-id]');
+      if (card) {
+        var id = card.getAttribute('data-id');
+        if (id) openArticle(id);
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
